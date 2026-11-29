@@ -1,6 +1,12 @@
 const archiveImage = (path: string) =>
   `/images/MMCS/${path.split('/').map(encodeURIComponent).join('/')}`;
 
+const foundingLeadershipImages = [
+  archiveImage('EXECUTIVE MEMBERS/2. Fr Benoy Joeph , Managing Director & Secretary/DSC00252..png'),
+  archiveImage('2015/Founding leadership/first-president-2015.webp'),
+  archiveImage('2015/Founding leadership/first-secretary-2015.webp'),
+] as const;
+
 const womenEntrepreneurshipImages = [
   archiveImage('2026/Vision for Tribal Women and Rural Entrepreneurship/tribal-women-rural-enterprise-01.jpg'),
   archiveImage('2026/Vision for Tribal Women and Rural Entrepreneurship/tribal-women-rural-enterprise-02.jpg'),
@@ -72,6 +78,7 @@ export const journey2026Images = [
 
 // Client-approved activity assignments, independent of the original folder labels.
 const entryImages: Readonly<Record<string, readonly string[]>> = {
+  '2015': foundingLeadershipImages,
   'women-entrepreneurship-2026': womenEntrepreneurshipImages,
   'financial-literacy-camp-2026': financialLiteracyImages,
   'niti-aayog-visit-2026': nitiAayogVisitImages,
@@ -86,6 +93,15 @@ const entryImages: Readonly<Record<string, readonly string[]>> = {
 type JourneyImageDetails = { alt: string; objectPosition?: string };
 
 const imageDetails: Readonly<Record<string, JourneyImageDetails>> = {
+  [foundingLeadershipImages[0]]: {
+    alt: 'Rev. Fr. Benoy Joseph, founder of Muktidata Multipurpose Cooperative Society',
+  },
+  [foundingLeadershipImages[1]]: {
+    alt: 'Smt. Wilna Marak, first president of Muktidata Multipurpose Cooperative Society',
+  },
+  [foundingLeadershipImages[2]]: {
+    alt: 'Smt. Nelco Sangma, first secretary of Muktidata Multipurpose Cooperative Society',
+  },
   [financialLiteracyImages[0]]: {
     alt: 'Community members gathered for the Financial and Digital Financial Literacy Camp',
   },

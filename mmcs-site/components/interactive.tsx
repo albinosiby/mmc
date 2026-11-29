@@ -229,9 +229,9 @@ export function JourneyExplorer() {
                           images={getJourneyEntryImages(selectedEntry.id)}
                           heading="Founding leadership"
                           captions={[
-                            { role: 'Founder', name: selectedEntry.leadership.founder ?? 'Founder' },
-                            { role: 'First President', name: selectedEntry.leadership.president ?? 'First President' },
-                            { role: 'First Secretary', name: selectedEntry.leadership.secretary ?? 'First Secretary' },
+                            selectedEntry.leadership.founder ?? 'Founder',
+                            selectedEntry.leadership.president ?? 'First President',
+                            selectedEntry.leadership.secretary ?? 'First Secretary',
                           ]}
                           lightboxOpen={photoViewer !== null}
                           onOpen={(event, imageIndex) => {

@@ -10,7 +10,7 @@ type JourneyEntryPhotosProps = {
   heading: string;
   lightboxOpen: boolean;
   onOpen: (event: MouseEvent<HTMLButtonElement>, index: number) => void;
-  captions?: readonly string[];
+  captions?: readonly { designation: string; name: string }[];
 };
 
 export function JourneyEntryPhotos({
@@ -119,7 +119,8 @@ export function JourneyEntryPhotos({
                   />
                 </span>
                 <span className={styles.photoCaption}>
-                  <strong>{captions[index]}</strong>
+                  <span>{captions[index].designation}</span>
+                  <strong>{captions[index].name}</strong>
                 </span>
               </>
             ) : (

@@ -98,9 +98,11 @@ const imageDetails: Readonly<Record<string, JourneyImageDetails>> = {
   },
   [foundingLeadershipImages[1]]: {
     alt: 'Smt. Wilna Marak, first president of Muktidata Multipurpose Cooperative Society',
+    objectPosition: 'center 24%',
   },
   [foundingLeadershipImages[2]]: {
     alt: 'Smt. Nelco Sangma, first secretary of Muktidata Multipurpose Cooperative Society',
+    objectPosition: 'center 24%',
   },
   [financialLiteracyImages[0]]: {
     alt: 'Community members gathered for the Financial and Digital Financial Literacy Camp',

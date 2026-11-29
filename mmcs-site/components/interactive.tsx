@@ -230,6 +230,17 @@ export function JourneyExplorer() {
                         {selectedEntry.leadership.secretary && <div><dt>First Secretary</dt><dd>{selectedEntry.leadership.secretary}</dd></div>}
                         {selectedEntry.leadership.executiveMembers && <div><dt>Founding Executive Members</dt><dd>{selectedEntry.leadership.executiveMembers.join(', ')}</dd></div>}
                       </dl>
+                      {selectedEntry.id === '2015' && (
+                        <JourneyEntryPhotos
+                          images={getJourneyEntryImages(selectedEntry.id)}
+                          heading={selectedEntry.heading}
+                          lightboxOpen={photoViewer !== null}
+                          onOpen={(event, imageIndex) => {
+                            imageTrigger.current = event.currentTarget;
+                            setPhotoViewer({ images: getJourneyEntryImages(selectedEntry.id), index: imageIndex, label: selectedEntry.heading });
+                          }}
+                        />
+                      )}
                     </section>
                   )}
                   {selectedEntry.sections.map((section) => (
@@ -247,15 +258,17 @@ export function JourneyExplorer() {
                     </section>
                   ))}
                   {selectedEntry.periodNote && <p className="journey-period-note"><strong>Status:</strong> {selectedEntry.periodNote}</p>}
-                  <JourneyEntryPhotos
-                    images={getJourneyEntryImages(selectedEntry.id)}
-                    heading={selectedEntry.heading}
-                    lightboxOpen={photoViewer !== null}
-                    onOpen={(event, imageIndex) => {
-                      imageTrigger.current = event.currentTarget;
-                      setPhotoViewer({ images: getJourneyEntryImages(selectedEntry.id), index: imageIndex, label: selectedEntry.heading });
-                    }}
-                  />
+                  {selectedEntry.id !== '2015' && (
+                    <JourneyEntryPhotos
+                      images={getJourneyEntryImages(selectedEntry.id)}
+                      heading={selectedEntry.heading}
+                      lightboxOpen={photoViewer !== null}
+                      onOpen={(event, imageIndex) => {
+                        imageTrigger.current = event.currentTarget;
+                        setPhotoViewer({ images: getJourneyEntryImages(selectedEntry.id), index: imageIndex, label: selectedEntry.heading });
+                      }}
+                    />
+                  )}
                   {selected.entries.filter((item) => item.id !== selectedEntry.id).map((item) => (
                     <section className="journey-additional-entry" key={item.id}>
                       <span>{item.year}</span>

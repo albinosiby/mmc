@@ -222,25 +222,27 @@ export function JourneyExplorer() {
                     </dl>
                   )}
                   {selectedEntry.leadership && (
-                    <section className="journey-detail-section" aria-labelledby={`leadership-${selectedEntry.id}`}>
+                    <section className={`journey-detail-section${selectedEntry.id === '2015' ? ' journey-founding-leadership' : ''}`} aria-labelledby={`leadership-${selectedEntry.id}`}>
                       <h4 id={`leadership-${selectedEntry.id}`}>Founding leadership</h4>
-                      <dl className="journey-leadership">
-                        {selectedEntry.leadership.founder && <div><dt>Founder</dt><dd>{selectedEntry.leadership.founder}</dd></div>}
-                        {selectedEntry.leadership.president && <div><dt>First President</dt><dd>{selectedEntry.leadership.president}</dd></div>}
-                        {selectedEntry.leadership.secretary && <div><dt>First Secretary</dt><dd>{selectedEntry.leadership.secretary}</dd></div>}
-                        {selectedEntry.leadership.executiveMembers && <div><dt>Founding Executive Members</dt><dd>{selectedEntry.leadership.executiveMembers.join(', ')}</dd></div>}
-                      </dl>
                       {selectedEntry.id === '2015' && (
                         <JourneyEntryPhotos
                           images={getJourneyEntryImages(selectedEntry.id)}
-                          heading={selectedEntry.heading}
+                          heading="Founding leadership"
+                          captions={[
+                            { role: 'Founder', name: selectedEntry.leadership.founder ?? 'Founder' },
+                            { role: 'First President', name: selectedEntry.leadership.president ?? 'First President' },
+                            { role: 'First Secretary', name: selectedEntry.leadership.secretary ?? 'First Secretary' },
+                          ]}
                           lightboxOpen={photoViewer !== null}
                           onOpen={(event, imageIndex) => {
                             imageTrigger.current = event.currentTarget;
-                            setPhotoViewer({ images: getJourneyEntryImages(selectedEntry.id), index: imageIndex, label: selectedEntry.heading });
+                            setPhotoViewer({ images: getJourneyEntryImages(selectedEntry.id), index: imageIndex, label: 'Founding leadership' });
                           }}
                         />
                       )}
+                      <dl className="journey-leadership">
+                        {selectedEntry.leadership.executiveMembers && <div><dt>Founding Executive Members</dt><dd>{selectedEntry.leadership.executiveMembers.join(', ')}</dd></div>}
+                      </dl>
                     </section>
                   )}
                   {selectedEntry.sections.map((section) => (

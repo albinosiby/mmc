@@ -2182,6 +2182,11 @@ select:focus-visible {
 .journey-section-bullets li::before { content: ""; width: 7px; height: 7px; margin-top: 7px; border-radius: 999px; background: #317654; }
 .journey-leadership { display: grid; gap: 10px; margin: 0; }
 .journey-leadership div { padding: 9px 0; border-top: 1px solid #e6eae1; }
+.journey-founding-leadership { margin-top: 26px; padding: clamp(17px,2.4vw,25px); border: 1px solid #dce8d7; border-radius: 19px; background: linear-gradient(145deg,#f5f9f0 0%,#edf5e9 100%); }
+.journey-founding-leadership h4 { display: flex; align-items: center; gap: 10px; margin-bottom: 0; color: #174736; font-size: 17px; }
+.journey-founding-leadership h4::before { content: ""; width: 4px; height: 22px; border-radius: 4px; background: #71a653; }
+.journey-founding-leadership .journey-leadership { margin-top: 17px; }
+.journey-founding-leadership .journey-leadership div { padding-top: 14px; border-color: #d5e2d0; }
 .journey-detail-copy ul { list-style: none; padding: 0; margin: 24px 0 0; }
 .journey-detail-copy li { display: flex; gap: 15px; border-top: 1px solid #e6eae1; padding: 14px 0; color: #3c574a; font-size: 13px; line-height: 1.7; animation: journey-chapter-in .4s both; }
 .journey-detail-copy li > span { font-size: 10px; color: #6d896e; flex-shrink: 0; padding-top: 3px; }

@@ -10,6 +10,7 @@ type JourneyEntryPhotosProps = {
   heading: string;
   lightboxOpen: boolean;
   onOpen: (event: MouseEvent<HTMLButtonElement>, index: number) => void;
+  captions?: readonly { role: string; name: string }[];
 };
 
 export function JourneyEntryPhotos({
@@ -17,6 +18,7 @@ export function JourneyEntryPhotos({
   heading,
   lightboxOpen,
   onOpen,
+  captions,
 }: JourneyEntryPhotosProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [canAutoScroll, setCanAutoScroll] = useState(false);
@@ -100,18 +102,36 @@ export function JourneyEntryPhotos({
         {images.map((src, index) => (
           <button
             type="button"
-            className={styles.photo}
+            className={`${styles.photo}${captions?.[index] ? ` ${styles.photoCard}` : ''}`}
             key={src}
             onClick={(event) => onOpen(event, index)}
             aria-label={`Enlarge ${heading} photograph ${index + 1} of ${images.length}`}
           >
-            <Image
-              src={src}
-              alt={getJourneyImageDetails(src)?.alt ?? `${heading}, photograph ${index + 1}`}
-              style={{ objectPosition: getJourneyImageDetails(src)?.objectPosition }}
-              fill
-              sizes="(max-width: 700px) 42vw, 340px"
-            />
+            {captions?.[index] ? (
+              <>
+                <span className={styles.photoImage}>
+                  <Image
+                    src={src}
+                    alt={getJourneyImageDetails(src)?.alt ?? `${heading}, photograph ${index + 1}`}
+                    style={{ objectPosition: getJourneyImageDetails(src)?.objectPosition }}
+                    fill
+                    sizes="(max-width: 700px) 42vw, 340px"
+                  />
+                </span>
+                <span className={styles.photoCaption}>
+                  <span>{captions[index].role}</span>
+                  <strong>{captions[index].name}</strong>
+                </span>
+              </>
+            ) : (
+              <Image
+                src={src}
+                alt={getJourneyImageDetails(src)?.alt ?? `${heading}, photograph ${index + 1}`}
+                style={{ objectPosition: getJourneyImageDetails(src)?.objectPosition }}
+                fill
+                sizes="(max-width: 700px) 42vw, 340px"
+              />
+            )}
           </button>
         ))}
       </div>

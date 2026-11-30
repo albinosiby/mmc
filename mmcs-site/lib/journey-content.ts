@@ -42,7 +42,7 @@ export const journeyTimeline: JourneyEntry[] = [
       'Aitibi Village, Tikrikilla Block, West Garo Hills District, Meghalaya',
     leadership: {
       founder: 'Rev. Fr. Benoy Joseph',
-      president: 'Smt. Wilna Marak',
+      president: 'Smt. Wilna N. Marak',
       secretary: 'Smt. Nelco Sangma',
       executiveMembers: [
         'Smt. Saro Sangma',

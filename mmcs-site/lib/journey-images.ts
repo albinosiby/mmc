@@ -3,8 +3,8 @@ const archiveImage = (path: string) =>
 
 const foundingLeadershipImages = [
   archiveImage('EXECUTIVE MEMBERS/2. Fr Benoy Joeph , Managing Director & Secretary/DSC00252..png'),
-  archiveImage('2015/Founding leadership/first-president-2015.webp'),
-  archiveImage('2015/Founding leadership/first-secretary-2015.webp'),
+  archiveImage('2015/Founding leadership/wilna-n-marak-2015.webp'),
+  archiveImage('2015/Founding leadership/nelco-sangma-2015.webp'),
 ] as const;
 
 const womenEntrepreneurshipImages = [
@@ -97,7 +97,7 @@ const imageDetails: Readonly<Record<string, JourneyImageDetails>> = {
     alt: 'Rev. Fr. Benoy Joseph, founder of Muktidata Multipurpose Cooperative Society',
   },
   [foundingLeadershipImages[1]]: {
-    alt: 'Smt. Wilna Marak, first president of Muktidata Multipurpose Cooperative Society',
+    alt: 'Smt. Wilna N. Marak, first president of Muktidata Multipurpose Cooperative Society',
     objectPosition: 'center 24%',
   },
   [foundingLeadershipImages[2]]: {

@@ -140,7 +140,7 @@ export default async function Page({
             <div className="founders-grid">
               {[
                 ['Rev. Fr. Benoy Joseph', 'Founder'],
-                ['Wilna Marak', 'First President'],
+                ['Wilna N. Marak', 'First President'],
                 ['Nelco Sangma', 'First Secretary'],
               ].map(([name, role]) => (
                 <article key={name}>
